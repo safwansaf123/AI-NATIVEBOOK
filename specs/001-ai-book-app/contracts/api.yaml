@@ -1,0 +1,172 @@
+openapi: 3.0.0
+info:
+  title: Interactive Book API
+  version: 1.0.0
+  description: API for managing and serving interactive book content and AI summaries.
+
+servers:
+  - url: /api/v1
+    description: Base API URL
+
+paths:
+  /chapters:
+    get:
+      summary: Get a list of all chapters
+      operationId: listChapters
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [published, draft]
+          description: Filter chapters by status.
+      responses:
+        '200':
+          description: A list of chapters.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ChapterSummary'
+        '500':
+          description: Internal server error.
+
+  /chapters/{chapterId}:
+    get:
+      summary: Get details for a specific chapter
+      operationId: getChapterById
+      parameters:
+        - in: path
+          name: chapterId
+          schema:
+            type: string
+            format: uuid
+          required: true
+          description: Unique identifier of the chapter.
+      responses:
+        '200':
+          description: Chapter details including content.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Chapter'
+        '404':
+          description: Chapter not found.
+        '500':
+          description: Internal server error.
+
+  /chapters/{chapterId}/summary:
+    get:
+      summary: Get the AI-generated summary for a chapter
+      operationId: getChapterSummary
+      parameters:
+        - in: path
+          name: chapterId
+          schema:
+            type: string
+            format: uuid
+          required: true
+          description: Unique identifier of the chapter.
+      responses:
+        '200':
+          description: AI-generated summary for the chapter.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AISummary'
+        '404':
+          description: Summary not found for this chapter.
+        '500':
+          description: Internal server error.
+    post:
+      summary: Request generation of an AI summary for a chapter
+      operationId: requestAISummaryGeneration
+      parameters:
+        - in: path
+          name: chapterId
+          schema:
+            type: string
+            format: uuid
+          required: true
+          description: Unique identifier of the chapter.
+      requestBody:
+        description: Request to trigger AI summary generation.
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: {} # Empty body for now, can add options later
+      responses:
+        '202':
+          description: AI summary generation initiated (Accepted).
+        '404':
+          description: Chapter not found.
+        '409':
+          description: Summary already exists or generation in progress.
+        '500':
+          description: Internal server error or AI service issue.
+
+components:
+  schemas:
+    ChapterSummary:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique identifier for the chapter.
+        title:
+          type: string
+          description: Title of the chapter.
+        order:
+          type: integer
+          description: Sequential order of the chapter.
+    Chapter:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/ChapterSummary'
+        - type: object
+          properties:
+            content_mdx:
+              type: string
+              description: Full content of the chapter in MDX format.
+            status:
+              type: string
+              enum: [draft, published, archived]
+              description: Current publication status.
+            created_at:
+              type: string
+              format: date-time
+              description: Timestamp of creation.
+            updated_at:
+              type: string
+              format: date-time
+              description: Timestamp of last update.
+            ai_summary_id:
+              type: string
+              format: uuid
+              nullable: true
+              description: Optional link to AI summary.
+    AISummary:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique identifier for the AI summary.
+        chapter_id:
+          type: string
+          format: uuid
+          description: ID of the chapter this summary belongs to.
+        summary_text:
+          type: string
+          description: The AI-generated summary text.
+        generated_at:
+          type: string
+          format: date-time
+          description: Timestamp of summary generation.
+        version:
+          type: integer
+          description: Version of the AI summary.

@@ -1,55 +1,60 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+Version change: None (new constitution) -> 1.0.0
+List of modified principles:
+  - PRINCIPLE_1_NAME -> Modularity and Component-Based Design
+  - PRINCIPLE_2_NAME -> Modern Web Technologies & UI/UX
+  - PRINCIPLE_3_NAME -> AI-Powered Content and Interactivity
+  - PRINCIPLE_4_NAME -> Testability and Maintainability
+Added sections: None
+Removed sections: None
+Templates requiring updates:
+  - .specify/templates/plan-template.md: ⚠ pending
+  - .specify/templates/spec-template.md: ⚠ pending
+  - .specify/templates/tasks-template.md: ⚠ pending
+  - .specify/templates/adr-template.md: ⚠ pending
+  - .specify/templates/checklist-template.md: ⚠ pending
+  - .specify/templates/phr-template.prompt.md: ⚠ pending
+  - .specify/templates/plan-template.md: ⚠ pending
+  - .specify/templates/spec-template.md: ⚠ pending
+  - .specify/templates/tasks-template.md: ⚠ pending
+Follow-up TODOs: None
+-->
+# AI Powered Interactive Book Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Modularity and Component-Based Design
+The application architecture must prioritize modularity, enabling independent development, testing, and deployment of features. UI elements shall be structured as responsive components for reusability and maintainability.
+Rationale: Promotes scalability, simplifies debugging, facilitates team collaboration, and ensures a consistent user experience across different screen sizes.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Modern Web Technologies & UI/UX
+Utilize Next.js for frontend development, Tailwind CSS for styling, and ensure a dynamic navigation system. The application must feature clean typography, a pink theme, and a minimal educational layout to enhance readability and engagement.
+Rationale: Leverages modern frameworks for performance and developer experience, provides rapid and consistent styling, and focuses on an aesthetic and intuitive user interface optimized for learning.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### AI-Powered Content and Interactivity
+Integrate Python for AI functionalities, including AI-generated summaries for content. The book must be interactive, leveraging Docusaurus for content management and markdown rendering.
+Rationale: Enhances content value through automated summarization, provides a structured and efficient way to manage and display book content, and promotes an engaging learning experience.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Testability and Maintainability
+All components and functionalities, especially AI integrations and core logic, must be thoroughly tested. Code should be clean, well-documented, and follow established best practices to ensure long-term maintainability.
+Rationale: Reduces bugs, simplifies future development, ensures reliability of AI features, and lowers the total cost of ownership.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### User-Centric Design
+The interactive book must prioritize an intuitive and engaging user experience, ensuring ease of navigation, readability, and accessibility across various devices.
+Rationale: A positive user experience is crucial for user adoption, retention, and effective knowledge transfer, especially in an educational context.
 
-### [PRINCIPLE_6_NAME]
+### Scalability and Performance
+The architecture and implementation should support future growth in content and user base, while maintaining optimal performance and responsiveness.
+Rationale: Ensures the application can evolve with demand without requiring significant re-architecture, providing a consistently fast experience.
 
+## Technical Stack
+Frontend: Next.js, React, Tailwind CSS. Backend/AI: Python. Content/Documentation: Docusaurus.
 
-[PRINCIPLE__DESCRIPTION]
-
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development & Deployment Considerations
+The application will be developed with a focus on responsive design. Deployment pipelines will ensure continuous integration and delivery. Version control will be managed via Git, with clear branching strategies for features and releases.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This Constitution defines the foundational principles for the project. Amendments require a formal review process and consensus from key stakeholders. All code changes must align with these principles, and compliance will be verified during code reviews.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-21 | **Last Amended**: 2025-12-21
